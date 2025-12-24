@@ -1,0 +1,230 @@
+/* App global layout */
+:root{
+  --bg: #fdf7f3;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --accent: #ff6b9a;
+  --primary: #0b1724; /* dark navy */
+  --pill: #f4edf0;
+  --card-shadow: 0 8px 24px rgba(15,23,42,0.06);
+}
+
+html,body,#root{
+  height:100%;
+}
+
+/* center the entire app content horizontally and vertically */
+html, body {
+  height: 100%;
+}
+
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--primary);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  box-sizing: border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* constrain and center the root container so content fits exactly in viewport */
+#root{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  box-sizing:border-box;
+  padding:28px;
+}
+
+/* top header */
+.flex.justify-between.items-center.mb-4{
+  align-items:center;
+}
+.text-xl.font-bold.text-pink-500{
+  color: var(--accent);
+  font-weight:700;
+  font-size:1.125rem;
+}
+
+/* editable title input styling (center input) */
+input[type="text"], input[type="number"], .text-3xl{
+  background: transparent;
+}
+
+/* Reusable card look */
+.bg-white, .bg-white.p-4{
+  background: var(--panel);
+}
+.rounded-lg, .rounded-xl, .rounded-2xl{
+  border-radius: 14px;
+}
+.shadow, .shadow-lg{
+  box-shadow: var(--card-shadow);
+}
+.p-4{padding:1rem}
+.p-6{padding:1.5rem}
+.mb-4{margin-bottom:1rem}
+
+/* add team / add round panels */
+.grid.grid-cols-1.md\:grid-cols-2.gap-4{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:1rem;
+}
+@media(min-width:720px){
+  .grid.grid-cols-1.md\:grid-cols-2.gap-4{
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bg-white.p-4.rounded-lg.shadow{ /* input panels */
+  padding:1.25rem;
+}
+
+/* small inputs and buttons inside panels */
+input, .px-2{ /* generic input */
+  background: #fff;
+  border: 1px solid #e6e9ee;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size:0.95rem;
+  outline: none;
+  color: #0b0b0b; /* ensure input text is dark/black */
+}
+input:focus{box-shadow:0 6px 18px rgba(11,23,36,0.06); border-color:#d6e3ef}
+
+input::placeholder{color:#9aa3ad}
+
+button{cursor:pointer}
+
+/* primary button */
+.px-4.py-2.rounded, .px-4.py-2.rounded.bg-pink-500{
+  background: #0b1724; /* dark */
+  color: #fff;
+  padding:0.6rem 1rem;
+  border-radius: 10px;
+  border:none;
+  font-weight:600;
+}
+
+.px-4.py-2.rounded.bg-gray-200{ /* secondary */
+  background:#f1f5f9; color:var(--primary);
+}
+
+/* switch + label */
+.my-4{margin:1rem 0}
+.flex.items-center.gap-2{display:flex;align-items:center;gap:0.5rem}
+
+/* stylable toggle (hidden checkbox + track + knob) */
+.ui-switch{display:inline-flex;align-items:center;position:relative}
+.ui-switch input{position:absolute;opacity:0;width:0;height:0}
+.ui-switch-track{display:inline-flex;align-items:center;width:46px;height:28px;background:#eef3f7;border-radius:999px;padding:4px;transition:background .18s ease}
+.ui-switch-knob{width:20px;height:20px;background:white;border-radius:999px;box-shadow:0 6px 16px rgba(11,23,36,0.08);transform:translateX(0);transition:transform .18s ease}
+.ui-switch input:checked + .ui-switch-track{background:linear-gradient(90deg,#bdebd7,#ffd7c8)}
+.ui-switch input:checked + .ui-switch-track .ui-switch-knob{transform:translateX(18px)}
+
+/* Toggle label spacing when used inside label element */
+.flex.items-center.gap-2 label{display:flex;align-items:center;gap:.6rem}
+
+/* table styles */
+.overflow-x-auto{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:0.95rem}
+thead th{color:var(--muted);text-align:left;padding:12px}
+tbody td{padding:12px;border-top:1px solid #f3f4f6}
+table.min-w-full{background:var(--panel); border-radius:12px; overflow:hidden}
+
+/* weights row */
+tr.bg-gray-100{background:#f8f9fb}
+
+/* inputs inside table */
+.w-16{width:64px}
+input.w-16{padding:8px;text-align:center}
+
+/* team cell look */
+td.font-semibold{font-weight:700}
+
+/* leaderboard card */
+.mt-10{margin-top:2.5rem}
+.live-leaderboard{padding:1.25rem;border-radius:18px;background:var(--panel);box-shadow:var(--card-shadow)}
+.space-y-3 > * + *{margin-top:0.75rem}
+.flex.justify-between.items-center.bg-\[\#f8f1fa\]{display:flex;justify-content:space-between;align-items:center}
+
+.leader-item{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;border-radius:12px;background:linear-gradient(180deg,#fbf6fb,#fffafc)}
+.leader-item small{color:var(--muted);font-size:0.9rem}
+.leader-item .dot{width:14px;height:14px;border-radius:9999px;display:inline-block;margin-right:10px}
+
+/* leaderboard main card style to match screenshot */
+.live-leaderboard{padding:1.6rem;border-radius:18px;background:var(--panel);box-shadow:var(--card-shadow);overflow:hidden}
+.live-leaderboard h2{font-size:1.4rem;margin:0 0 1rem 0}
+.leader-row{display:flex;align-items:center;justify-content:space-between;background:transparent;padding:0;margin:0}
+.leader-name{display:flex;align-items:center;gap:12px}
+
+/* style each leaderboard item as a pill with left dot and right-aligned score */
+.space-y-3 > * {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background: linear-gradient(180deg,#faf3fb,#fbf6fb);
+  padding:14px 18px;
+  border-radius:12px;
+  box-shadow: 0 6px 18px rgba(11,23,36,0.03);
+}
+.space-y-3 > * .w-4{width:14px;height:14px;border-radius:9999px;display:inline-block}
+.space-y-3 > * span{display:inline-flex;align-items:center}
+
+/* results screen layout fixes */
+.fixed.inset-0.z-50 .results-hero{max-width:680px;width:100%;padding:36px;background:transparent}
+.results-list{width:100%;max-width:720px;margin-top:18px}
+.results-list li{padding:18px 28px;border-radius:14px;margin-bottom:18px;color:var(--primary);box-shadow:0 8px 22px rgba(11,23,36,0.06);display:flex;align-items:center;justify-content:space-between}
+.results-list li .label{font-weight:600}
+.results-list li .score{font-weight:700}
+
+/* center and stack result buttons */
+.mt-6.flex.flex-col.gap-2{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:24px}
+.mt-6.flex.flex-col.gap-2 button{min-width:220px;padding:12px 22px}
+.mt-6.flex.flex-col.gap-2 .btn-download{background:#0b1724;color:#fff}
+.mt-6.flex.flex-col.gap-2 .btn-back{background:#f1f5f9;color:var(--primary)}
+
+/* make sure final-results text is centered and spaced */
+.fixed.inset-0.z-50 .text-4xl{font-size:2.4rem;margin-bottom:12px}
+
+
+.text-center.mt-6{display:flex;justify-content:center;margin-top:1.5rem}
+
+/* final results modal */
+.fixed.inset-0.z-50{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:40px}
+.fixed.inset-0.z-50 .text-4xl{font-size:2.25rem;font-weight:800}
+.fixed.inset-0.z-50 .w-full.max-w-md{max-width:720px;margin:0 auto}
+
+.results-list{list-style:none;padding:0;margin:0}
+.results-list li{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-radius:14px;margin-bottom:18px;color:var(--primary);box-shadow:0 6px 18px rgba(11,23,36,0.04)}
+.results-list li:first-child{margin-top:12px}
+.results-list li .score{font-weight:700}
+
+.results-hero{display:flex;flex-direction:column;align-items:center}
+.results-hero h2{display:flex;align-items:center;gap:.6rem}
+
+.btn-download{background:#0b1724;color:#fff;padding:12px 26px;border-radius:10px;border:none;box-shadow:0 6px 16px rgba(11,23,36,0.12)}
+.btn-back{background:#f1f5f9;padding:12px 26px;border-radius:10px;border:none;color:var(--primary)}
+
+/* small responsive tweaks */
+@media(max-width:640px){
+  .text-4xl{font-size:1.5rem}
+  .results-list li{padding:12px}
+}
+
+/* helper utilities used in App.jsx classes (small subset) */
+.font-sans{font-family:Inter,system-ui,Arial}
+.min-h-screen{min-height:unset}
+.text-gray-800{color:#0b1724}
+.rounded-full{border-radius:9999px}
+.max-w-xs{max-width:320px}
+.mx-auto{margin-left:auto;margin-right:auto}
+.text-center{text-align:center}
+.bg-\[\#fefaf6\]{background:var(--bg)}
+
